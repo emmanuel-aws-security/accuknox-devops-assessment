@@ -1,0 +1,9 @@
+.git
+.github
+kubernetes/
+scripts/
+docs/
+README.md
+LICENSE
+wisecow/README.md
+wisecow/LICENSE
