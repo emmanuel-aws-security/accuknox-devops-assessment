@@ -160,19 +160,18 @@ With Kubernetes port forwarding active:
 
 **Result:** Passed. The script reported the application as healthy and received HTTP status `200`.
 
-## 11. Tests Still Pending
+## 11. GitHub Actions CI/CD Test
 
-The following tests have not yet been completed:
+**Objective:** Verify that GitHub Actions builds and publishes the container image and deploys it to Kubernetes.
 
-- GitHub Actions workflow execution.
-- Successful Docker image publication to GHCR.
-- Automated deployment of a newly published image to Kubernetes.
-- Verification of automated rollout after a code change.
+**Verification:** The workflow completed successfully. Both the `build-and-push` and `deploy` jobs passed.
 
-These tests will be updated after the CI/CD pipeline is implemented and verified.
+The build job published the image to GHCR. The deploy job ran on the self-hosted runner, updated the Kubernetes Deployment to use the image tagged with the commit SHA, and verified the rollout.
+
+**Result:** Passed.
 
 ## 12. Overall Testing Summary
 
 The Docker image build, container execution, Kubernetes deployment, Service routing, Ingress HTTP routing, local HTTPS configuration, system monitoring and application health-check functionality were tested successfully.
 
-GitHub Actions execution, GHCR publication and automated Kubernetes deployment remain pending.
+GitHub Actions execution, GHCR publication and automated Kubernetes deployment were successfully verified. The application also returned HTTP 200 through the Traefik Ingress using the `wisecow.local` Host header.

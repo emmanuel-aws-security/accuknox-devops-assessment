@@ -206,9 +206,7 @@ The workflow is configured to:
 6. Build the Docker image.
 7. Publish the image to GHCR.
 
-The workflow has been configured but its execution and successful image publication still require verification.
-
-Automated deployment from GHCR to the local Kubernetes cluster is a separate stage that remains to be implemented and tested.
+The workflow was executed successfully. The build-and-push job built and published the image to GHCR. The deploy job ran on the self-hosted runner, connected to the local K3s cluster, updated the Wisecow Deployment to use the newly published image, and waited for the rollout to complete.
 
 ## 9. Monitoring and Health-Check Utilities
 
@@ -253,4 +251,4 @@ The Ingress hostname and node address are configured for local testing. The depl
 
 The TLS certificate is self-signed and therefore requires explicit trust configuration on clients.
 
-The current local Kubernetes deployment and the GitHub Actions image-publishing workflow are separate stages. Automated deployment from the workflow to Kubernetes has not yet been verified.
+The GitHub Actions workflow successfully performs image publishing and automated deployment to the local K3s cluster through the self-hosted runner. The cluster itself remains local to WSL2.

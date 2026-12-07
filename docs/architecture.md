@@ -57,9 +57,7 @@ The certificate provides encrypted HTTPS communication, but it is not publicly t
 
 The GitHub Actions workflow is configured to build the Docker image and publish it to GitHub Container Registry when changes are pushed to the `main` branch.
 
-The workflow has not yet been executed and verified.
-
-Automated deployment to Kubernetes (continuous deployment) is a separate stage that still needs to be implemented and tested.
+The workflow has been executed successfully. Its build-and-push job publishes the image to GHCR. A separate deploy job runs on a self-hosted runner and updates the Kubernetes Deployment with the newly published image.
 
 ### Additional Monitoring Scripts
 
@@ -139,7 +137,7 @@ Push Image to GHCR
 Image Available for Kubernetes
 ```
 
-The build-and-push workflow is configured, but its successful execution is still to be verified. Automated Kubernetes deployment will be documented separately after implementation.
+The build-and-push workflow and Kubernetes deployment job have both executed successfully. The self-hosted runner connects to the local K3s cluster and updates the Wisecow Deployment.
 
 ## 6. Local Deployment Environment
 

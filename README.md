@@ -256,9 +256,7 @@ It is configured to:
 6. Build the Docker image.
 7. Publish the image to GHCR.
 
-The workflow configuration has been created, but successful execution and image publication must still be verified.
-
-Automated deployment to the local WSL2 Kubernetes cluster also requires a deployment mechanism that can securely reach that cluster.
+The workflow has been successfully executed. It builds the Docker image, publishes it to GHCR, and triggers the deployment job on a self-hosted runner. The deployment job updates the Kubernetes Deployment to use the newly published image.
 
 ## 9. Monitoring Scripts
 
@@ -348,8 +346,9 @@ The following local tests have been completed:
 | System Monitor | Trigger CPU threshold alert | Passed |
 | Application Checker | Detect unavailable endpoint | Passed |
 | Application Checker | Detect healthy HTTP endpoint | Passed |
-| GitHub Actions | Workflow execution and image publishing | Pending verification |
-| Automated Deployment | CI-triggered Kubernetes rollout | Pending implementation and verification |
+| GitHub Actions | Workflow execution and image publishing to GHCR | Passed |
+| Automated Deployment | Self-hosted runner updates Kubernetes Deployment | Passed |
+| Ingress | HTTP request routed through Traefik to Wisecow | Passed (HTTP 200) |
 
 See [docs/testing.md](docs/testing.md) for the detailed test records and [docs/troubleshooting.md](docs/troubleshooting.md) for troubleshooting notes.
 
@@ -361,8 +360,8 @@ The following limitations should be noted:
 
 - The Kubernetes cluster is local and is not publicly accessible.
 - The TLS certificate is self-signed and is not publicly trusted.
-- The GitHub Actions image-publishing workflow has not yet been verified through an actual run.
-- Automated deployment from GitHub Actions to the local cluster remains to be completed.
+- The Kubernetes cluster runs locally inside WSL2 and is not publicly accessible.
+- The GitHub Actions deployment job requires the self-hosted runner and local cluster to be available.
 - The monitoring scripts report threshold violations in the terminal; they do not currently send external notifications.
 
 ## 12. Author
