@@ -1,5 +1,4 @@
 
-cat <<'EOF' > .github/workflows/ci-cd.yaml
 name: Wisecow CI/CD
 
 on:
@@ -94,4 +93,3 @@ jobs:
             --timeout=180s
 
           kubectl get pods -l app=wisecow
-EOF
